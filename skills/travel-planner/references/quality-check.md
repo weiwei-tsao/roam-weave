@@ -12,6 +12,11 @@ surfaced to the user rather than silently shipped.
 
 ## Checklist
 
+- [ ] Every `docs/`/`schemas/` reference this generation relied on (e.g.
+      `docs/itinerary-data-model.md`) was actually opened and read — these
+      paths are repo-root-relative, not relative to this skill's own
+      folder (`SKILL.md`). If one couldn't be found at the expected path,
+      say so in the response rather than proceeding without it.
 - [ ] Every place name plausibly exists and its `local_name` resolves in
       a map search (`docs/HANDOFF.md` §10).
 - [ ] No overlapping `arrival`/`departure` times between consecutive

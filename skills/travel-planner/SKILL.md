@@ -12,6 +12,13 @@ price comparison (`docs/HANDOFF.md` §6.4, design spec §8).
 Read `docs/itinerary-data-model.md` before generating or editing any
 itinerary — it defines every entity and field referenced below.
 
+Every `docs/`, `schemas/`, and `tests/` path in this file and in
+`references/`/`templates/` is relative to the **repository root**
+(`roam-weave/`), not to this skill's own folder — `skills/travel-planner/`
+does not contain its own copy of `docs/` or `schemas/`. If a cited path
+can't be found there, say so in the response rather than silently
+continuing without having read it.
+
 ## Two flows
 
 ### 1. Discover — destination research
