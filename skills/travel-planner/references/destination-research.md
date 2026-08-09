@@ -76,6 +76,15 @@ treated as unverified by default. If it's the only evidence for a dynamic
 fact, record `confidence: uncertain` per the rule above and say so in the
 output.
 
+**Found but not logged in**: a tool can exist and be callable but still
+report that no account is logged in (e.g. a login-status check returns
+"not logged in"). Treat this as its own state, distinct from both "used
+it" and "not available" — do not silently drop it into a passing chat
+remark. Say so as part of the Destination Brief's own output (e.g. in
+`general_notes`), not only as an aside before or after it, so the gap is
+visible even to someone who only reads the rendered document. Do not
+attempt to log in — that stays out of scope regardless of this note.
+
 English-language social platforms are out of scope here — not yet decided,
 tracked as a separate follow-on ticket.
 
