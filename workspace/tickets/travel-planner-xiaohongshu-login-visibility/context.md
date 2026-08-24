@@ -67,7 +67,7 @@ final document.
 ## Links
 
 - Ticket:
-- PR:
+- PR: https://github.com/weiwei-tsao/roam-weave/pull/5
 - Design/spec: `docs/superpowers/specs/2026-08-02-social-media-sourcing-design.md`
 
 ## Important constraints

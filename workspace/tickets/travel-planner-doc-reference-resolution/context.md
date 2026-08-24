@@ -79,7 +79,7 @@ should say so rather than proceeding silently.
 ## Links
 
 - Ticket:
-- PR:
+- PR: https://github.com/weiwei-tsao/roam-weave/pull/5
 - Related: `workspace/tickets/travel-planner-planning-correctness/investigation.md` (Fact 4-5, same underlying gap, different consequence)
 
 ## Important constraints
