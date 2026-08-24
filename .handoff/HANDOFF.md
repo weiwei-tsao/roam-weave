@@ -1,71 +1,105 @@
 # Session Handoff — roam-weave
 
-Active ticket: `travel-planner-planning-correctness` — committed and PR
-open: https://github.com/weiwei-tsao/roam-weave/pull/4. Full detail:
-`workspace/tickets/travel-planner-planning-correctness/handoff.md`.
+Active: no open ticket. Two small follow-on doc tweaks committed directly
+to `main` this session (`7b97853`, `4c20d92`) — both tied to already-closed
+tickets, not new scope, and small enough the user asked for a direct commit
+rather than a branch/PR.
 
-Previous ticket `travel-planner-milestone-1-polish` closed and merged —
-see `workspace/tickets/travel-planner-milestone-1-polish/handoff.md`.
+Previous: PR #5 (`travel-planner-xiaohongshu-login-visibility` +
+`travel-planner-doc-reference-resolution`, bundled) merged to `main` —
+commit `aa154cc`. PR #4 (`travel-planner-planning-correctness`) merged
+earlier — see its `handoff.md`.
 
 ## Status
 
-Committed on branch `feat/travel-planner-planning-correctness` (commit
-`e4d0461`), pushed, PR #4 open against `main`:
+`main` is ahead of the `origin/main` this session started from
+(`aa154cc`) by 2 local-only commits, not yet pushed:
 
-- `skills/travel-planner/references/quality-check.md` — 2 new checklist
-  items (landside/airside state consistency; Assumption-vs-timeline
-  consistency), fixing 2 confirmed defects found by an external review of
-  3 real-trip fixtures.
-- `workspace/tickets/travel-planner-planning-correctness/` — ticket
-  workspace, all phases filled.
+- `7b97853` — `chore: backfill PR #5 link in ticket context files`:
+  `workspace/tickets/travel-planner-doc-reference-resolution/context.md`
+  and `workspace/tickets/travel-planner-xiaohongshu-login-visibility/context.md`
+  — filled in the blank `PR:` line with
+  `https://github.com/weiwei-tsao/roam-weave/pull/5`.
+- `4c20d92` — `docs: point travel-planner to setup-xhs-mcp/xhs-login skills`:
+  `skills/travel-planner/references/destination-research.md` — in the
+  "Found but not logged in" Xiaohongshu section, added a pointer to the
+  general-purpose `setup-xhs-mcp` (deploy+connect) and `xhs-login`
+  (QR-code login) skills for a user who wants to fix the login gap
+  themselves. No login logic added to `travel-planner` itself — stays
+  within `docs/superpowers/specs/2026-08-02-social-media-sourcing-design.md`
+  §2.3 ("no login/session/cookie handling logic anywhere in
+  `travel-planner`").
 
-Note: user explicitly asked for commit + PR this session ("先提交本地
-然后open PR") — this overrode the usual "user commits themselves" default
-for this one instance; the default still applies unless asked again.
+Both committed directly to `main` (no branch/PR) — user explicitly asked
+"你帮我进行操作" this session, overriding the usual stage-and-stop default
+for these two commits specifically. Not pushed yet.
+
+Also this session (outside this repo, no commit needed here): fixed
+`~/.claude/skills/xhs-login/SKILL.md`'s QR-code fallback — the documented
+`echo <base64> | base64 -d` step doesn't actually work in Claude Code
+(the image arrives as an image content block, not inline text). Replaced
+it with a working method: extract the `get_login_qrcode` tool result's
+base64 `source.data` from the current session's `.claude/projects/*/*.jsonl`
+transcript (`toolUseResult` field), decode, save as PNG, open it.
 
 ## Repo state (anchors)
 
-- `main` was pushed first (2 prior local-only commits synced to origin:
-  `29a1eb8`, `74b973d`), then this ticket's work went on its own branch.
-- Branch: `feat/travel-planner-planning-correctness`, pushed, tracking
-  `origin/feat/travel-planner-planning-correctness`.
-- PR: https://github.com/weiwei-tsao/roam-weave/pull/4 (open, not merged).
+- Branch: `main`, HEAD `4c20d92`, 2 commits ahead of `origin/main`
+  (`aa154cc`) — not yet pushed.
+- No open PR right now.
 
 ## Decisions carried forward (slow-decay)
 
-- **Epistemic rigor pattern**: this user consistently pushes back when a
-  causal claim outruns its evidence — don't assert "X confirms Y" from a
-  single test/condition; verify claims (including from external
-  reviews/reports) against actual files rather than trusting them.
-  Reconfirmed this session: one review claim (output truncation) was
-  checked and found false before being excluded from scope.
-- User does their own `git commit`s — stage and stop.
+- User does their own `git commit`s by default in `roam-weave` — stage
+  and stop. Overridden again this session ("你帮我进行操作") for the two
+  small commits above — now 3 confirmed explicit overrides total (PR #4,
+  PR #5, this session's 2-commit cleanup). Default still applies unless
+  asked again.
 - Prefer extending existing documentation-checklist mechanisms
-  (`quality-check.md`) over introducing new schema fields or executable
-  code, unless investigation shows the checklist genuinely can't carry
-  the check.
+  (`quality-check.md`, `SKILL.md` anchor notes) over introducing new
+  schema fields, executable code, or folder restructuring, unless
+  investigation shows the checklist genuinely can't carry the check.
+- The larger "make `skills/travel-planner/` fully self-contained" question
+  (for `npx skills add` sharing) stays explicitly deferred — see `.claude`
+  memory `project_travel-planner-sharing.md`.
+- **New this session**: `travel-planner`'s no-login-logic constraint
+  (§2.3) extends naturally to "don't build a dedicated XHS-setup skill
+  inside `travel-planner`" — when this came up, the fix was a one-line
+  doc pointer to the existing global `setup-xhs-mcp`/`xhs-login` skills,
+  not a new travel-planner-scoped skill. Reuse this reasoning if a
+  similar "should this live inside travel-planner" question recurs for
+  another MCP source.
 
 ## Next steps
 
-1. User reviews and commits the `quality-check.md` diff (assistant
-   stages only, doesn't commit in this repo).
-2. If pursuing further: the external review
-   (`/Users/bule-station/Downloads/roamweave_three_plan_review.md`) has
-   several more claims not yet individually verified — see
+1. Push `main` (`7b97853`, `4c20d92`) to `origin/main` if the user wants
+   these commits on the remote — not done automatically this session.
+2. If pursuing further travel-planner work: the still-unverified claims
+   from the original 3-plan review (transport topology, vague transit
+   blocks, pace-model concreteness — see
    `workspace/tickets/travel-planner-planning-correctness/investigation.md`
-   Open questions. Each needs the same line-level verification the first
-   two got before becoming new ticket scope.
+   Open questions) each still need their own verification pass before
+   becoming ticket scope.
 
 ## Do-not-do / dead-ends
 
-- Don't reopen `workspace/tickets/travel-planner-milestone-1/` or
-  `workspace/tickets/travel-planner-milestone-1-polish/` — both closed.
+- Don't reopen `workspace/tickets/travel-planner-milestone-1/`,
+  `travel-planner-milestone-1-polish/`, `travel-planner-planning-correctness/`,
+  `travel-planner-xiaohongshu-login-visibility/`, or
+  `travel-planner-doc-reference-resolution/` — all closed/merged.
 - Don't rename `.handoff/HANDOFF.md` or `workspace/tickets/<slug>/handoff.md`
   — fixed paths this skill suite expects.
 - Don't build an executable constraint-solver/state-machine/topology
-  engine for `travel-planner` — explicitly rejected this session;
-  `quality-check.md` is documentation-only by design. Would need fresh
-  investigation + user sign-off to revisit.
+  engine for `travel-planner` — rejected in the
+  `travel-planner-planning-correctness` ticket; `quality-check.md` is
+  documentation-only by design.
+- Don't restructure `skills/travel-planner/` to be self-contained (moving
+  `docs/`/`schemas/` inside it) without a fresh ticket — explicitly
+  deferred twice now (2026-08-07 and 2026-08-08).
+- Don't add login/session/cookie handling logic anywhere in
+  `travel-planner`, including a dedicated XHS-setup sub-skill — confirmed
+  out of scope again this session (2026-08-23); use the global
+  `setup-xhs-mcp`/`xhs-login` skills instead.
 - A `/code-review` sub-agent once hallucinated a branch/ticket-slug
   mismatch during milestone-1 (claimed branch was
   `feat/travel-planner-phase-2`) — verified false at the time. Re-verify
