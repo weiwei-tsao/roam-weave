@@ -83,7 +83,11 @@ it" and "not available" — do not silently drop it into a passing chat
 remark. Say so as part of the Destination Brief's own output (e.g. in
 `general_notes`), not only as an aside before or after it, so the gap is
 visible even to someone who only reads the rendered document. Do not
-attempt to log in — that stays out of scope regardless of this note.
+attempt to log in — that stays out of scope regardless of this note
+(`docs/superpowers/specs/2026-08-02-social-media-sourcing-design.md` §2.3).
+If the user wants to fix it themselves, point them at the `setup-xhs-mcp`
+(deploy + connect) and `xhs-login` (QR-code login) skills — general-purpose,
+maintained outside `travel-planner`, not specific to this flow.
 
 English-language social platforms are out of scope here — not yet decided,
 tracked as a separate follow-on ticket.
